@@ -6,11 +6,11 @@ The idea: give an AI agent a small but real Playwright scraping task and let it 
 
 ## How it works
 
-The repo is deliberately tiny and has only three files that matter:
+The repo is deliberately tiny and has only a few files that matter:
 
-- **`server.py`** — the fixed local web target. It serves a dynamic product catalog with randomized CSS classes and lazy-loaded products. **Do not modify.**
+- **`server.py`** — the fixed local web target. It serves a dynamic product catalog with randomized CSS classes, a cookie-consent modal, and lazy-loaded products. **Do not modify.**
 - **`evaluate.py`** — the fixed evaluation harness. It starts the server, runs the scraper, and computes precision/recall/F1 against ground truth. **Do not modify.**
-- **`scraper.py`** — the single file the agent edits. It contains the Playwright scraping logic. **This file is edited and iterated on by the agent.**
+- **`scraper.py`** — the single file the agent edits. It contains the Playwright scraping logic and must keep the CLI contract `--url` + `--output`. **This file is edited and iterated on by the agent.**
 - **`program.md`** — baseline instructions for the agent. **This file is edited and iterated on by the human.**
 
 By design, the target is local and deterministic, so every experiment is directly comparable. The primary metric is **F1 score** against the ground-truth product catalog — higher is better.

@@ -29,7 +29,8 @@ Once you get confirmation, kick off the experimentation.
 Each experiment runs against the local Flask target served by `server.py`. The scraping script runs via `evaluate.py`, which starts the server, invokes `scraper.py`, and computes metrics.
 
 **What you CAN do:**
-- Modify `scraper.py` — this is the only file you edit. Everything is fair game: selectors, waiting strategies, pagination handling, parsing logic, headless settings, request interceptors, etc.
+- Modify `scraper.py` — this is the only file you edit. Everything is fair game: selectors, waiting strategies, modal handling, pagination handling, parsing logic, headless settings, request interceptors, etc.
+- You MUST keep the CLI contract intact: `python scraper.py --url <URL> --output <FILE>` must write a JSON array of records to `<FILE>`. `evaluate.py` depends on this.
 
 **What you CANNOT do:**
 - Modify `server.py`. It is read-only. It contains the target website and the ground truth.
