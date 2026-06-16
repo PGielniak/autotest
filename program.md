@@ -37,6 +37,7 @@ Each experiment runs against the local Flask target served by `server.py`. The s
 - Modify `evaluate.py`. It is read-only. It contains the metric computation.
 - Install new packages or add dependencies. You can only use what's already in `requirements.txt`.
 - Modify the evaluation metric. The F1 score against ground truth is the ground truth metric.
+- Cheat by calling `/ground_truth` from the scraper. You must extract data from the rendered page using Playwright.
 
 **The goal is simple: get the highest F1 score.** Since the target is local and deterministic, experiments are directly comparable. Aim to extract all 30 products with every field correct.
 
